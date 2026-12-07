@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A present for you</title>
+<style>
+  body { margin:0; min-height:100vh; min-height:100dvh; display:flex; align-items:center; justify-content:center;
+         background:#0f3d2e; color:#fff8e7; font-family:system-ui,sans-serif; text-align:center; overflow:hidden; }
+  main { padding:24px; position:relative; z-index:1; }
+  button { background:none; border:0; color:inherit; font:inherit; cursor:pointer; }
+  .gift { font-size:130px; display:block; animation:wiggle 1.2s infinite; }
+  h1 { font-size:2rem; margin:12px 0; }
+  .amount { font-size:5rem; font-weight:800; color:#ffd35c; margin:8px 0; }
+  [hidden] { display:none; }
+  .flake { position:fixed; top:-40px; font-size:24px; animation:fall linear forwards; pointer-events:none; }
+  @keyframes wiggle { 0%,100%{transform:rotate(-6deg)} 50%{transform:rotate(6deg)} }
+  @keyframes fall { to { transform:translateY(110vh) rotate(360deg); } }
+</style>
+</head>
+<body>
+<main>
+  <button id="open">
+    <span class="gift">🎁</span>
+    <h1>Tap to open your present</h1>
+  </button>
+  <section id="reveal" hidden>
+    <h1>Merry Christmas! 🎄</h1>
+    <p>You've unlocked</p>
+    <div class="amount">$100</div>
+    <p>Come find Mom to collect it.<br>Love you!</p>
+  </section>
+</main>
+<script>
+  document.getElementById('open').addEventListener('click', function () {
+    this.hidden = true;
+    document.getElementById('reveal').hidden = false;
+    var bits = ['❄️', '✨', '💵', '🎄'];
+    for (var i = 0; i < 60; i++) {
+      var f = document.createElement('span');
+      f.className = 'flake';
+      f.textContent = bits[i % bits.length];
+      f.style.left = Math.random() * 100 + 'vw';
+      f.style.animationDuration = 3 + Math.random() * 4 + 's';
+      f.style.animationDelay = Math.random() * 2 + 's';
+      document.body.appendChild(f);
+    }
+  });
+</script>
+</body>
+</html>
